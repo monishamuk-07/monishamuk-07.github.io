@@ -1,0 +1,253 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   Semantic palette. Every colour in the app resolves through these tokens, so
+   swapping `data-theme` on <html> re-themes the whole page with no per-component
+   dark: variants. Dark is the default; light is a deliberate re-tune (not an
+   inversion) so contrast stays honest on a bright background.
+--------------------------------------------------------------------------- */
+:root {
+  --bg: #04060b;
+  --panel: rgb(15 21 35 / 0.72);
+  --panel-solid: #0c1220;
+  --panel-2: rgb(9 13 22 / 0.6);
+  --line: #1a2335;
+  --line-strong: #29344d;
+  --fg: #ffffff;
+  --fg-body: #c3cede;
+  --fg-muted: #8595ae;
+  --fg-faint: #6b7a94;
+  --accent: #4fd1ff;
+  --accent-strong: #22b8f0;
+  --accent-contrast: #04060b;
+  --signal: #fbbf47;
+  --ok: #34d399;
+  --grid: rgb(79 209 255 / 0.06);
+  --aurora-1: rgb(34 184 240 / 0.16);
+  --aurora-2: rgb(251 191 71 / 0.09);
+  --aurora-3: rgb(129 90 255 / 0.13);
+  --noise-opacity: 0.035;
+}
+
+:root[data-theme="light"] {
+  --bg: #f4f7fc;
+  --panel: rgb(255 255 255 / 0.78);
+  --panel-solid: #ffffff;
+  --panel-2: rgb(244 247 252 / 0.75);
+  --line: #dde5f0;
+  --line-strong: #c2cede;
+  --fg: #08101f;
+  --fg-body: #3d4a63;
+  --fg-muted: #5d6c87;
+  --fg-faint: #61708c;
+  --accent: #08718f;
+  --accent-strong: #04657f;
+  --accent-contrast: #ffffff;
+  --signal: #b45309;
+  --ok: #047857;
+  --grid: rgb(8 113 143 / 0.1);
+  --aurora-1: rgb(8 113 143 / 0.15);
+  --aurora-2: rgb(180 83 9 / 0.08);
+  --aurora-3: rgb(99 60 220 / 0.1);
+  --noise-opacity: 0.02;
+}
+
+/* `inline` resolves the var() at use-time, so utilities follow the active theme. */
+@theme inline {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-panel-solid: var(--panel-solid);
+  --color-panel-2: var(--panel-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-fg-body: var(--fg-body);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-faint: var(--fg-faint);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-contrast: var(--accent-contrast);
+  --color-signal: var(--signal);
+  --color-ok: var(--ok);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    color-scheme: dark;
+  }
+
+  html[data-theme="light"] {
+    color-scheme: light;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--fg-body);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.4s ease, color 0.4s ease;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-contrast);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 11px;
+    height: 11px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--bg);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--line-strong);
+    border: 3px solid var(--bg);
+    border-radius: 99px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-strong);
+  }
+}
+
+/* --- surfaces ------------------------------------------------------------ */
+
+@utility grid-lines {
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+@utility noise {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: var(--noise-opacity);
+}
+
+/* --- type ---------------------------------------------------------------- */
+
+@utility text-glow {
+  background: linear-gradient(
+    100deg,
+    var(--fg) 0%,
+    var(--accent) 38%,
+    var(--signal) 62%,
+    var(--fg) 100%
+  );
+  background-size: 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: sheen-slide 9s ease-in-out infinite;
+}
+
+@utility rule-out {
+  background: linear-gradient(to right, var(--line-strong), transparent);
+}
+
+/* --- motion -------------------------------------------------------------- */
+
+@keyframes sheen-slide {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes drift-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(6%, 8%, 0) scale(1.12);
+  }
+}
+
+@keyframes drift-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.05);
+  }
+  50% {
+    transform: translate3d(-8%, -6%, 0) scale(0.94);
+  }
+}
+
+@keyframes scan {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(1400%);
+  }
+}
+
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -80;
+  }
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.aurora-a {
+  animation: drift-a 22s ease-in-out infinite;
+}
+.aurora-b {
+  animation: drift-b 28s ease-in-out infinite;
+}
+.scanline {
+  animation: scan 9s linear infinite;
+}
+.dash-flow {
+  animation: dash-flow 3s linear infinite;
+}
+
+/* Only hide pre-animation content when JS is running, so a script failure or a
+   browser without IntersectionObserver still renders a readable page. */
+html.js .reveal {
+  opacity: 0;
+}
+
+html.js .reveal.is-visible {
+  animation: reveal-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
