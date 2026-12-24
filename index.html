@@ -1,34 +1,107 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#04060b" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#f4f7fc" media="(prefers-color-scheme: light)" />
-    <title>Monisha Mukherjee — AI Engineer | BIM Automation Engineer</title>
-    <meta name="description" content="AI Engineer and BIM Automation Engineer building pyRevit and Revit API tooling with AI-driven decision logic. Open to work. Python, IronPython, FastAPI, LLM agents." />
-    <meta property="og:title" content="Monisha Mukherjee — AI Engineer | BIM Automation Engineer" />
-    <meta property="og:description" content="pyRevit, Revit API & AI-driven workflows. Open to work — turning manual BIM review into deterministic, model-driven automation." />
-    <meta property="og:type" content="website" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-    <script>
-      // Resolve the theme before first paint so there is no light/dark flash.
-      (function () {
-        try {
-          var saved = localStorage.getItem("theme");
-          var theme = saved || (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
-          document.documentElement.setAttribute("data-theme", theme);
-        } catch (e) {
-          document.documentElement.setAttribute("data-theme", "dark");
-        }
-      })();
-    </script>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
-</html>
+<html lang="en" data-nav="light" class="loading">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Monisha Mukherjee, AI Engineer</title>
+<meta name="description" content="AI engineer who builds LLM applications and integrates them into existing business workflows. LLM agents, RAG and integrations.">
+<meta name="theme-color" content="#07080c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Monisha Mukherjee, AI Engineer">
+<meta property="og:description" content="LLM agents, RAG and integrations, built into the workflows a business already has.">
+<meta property="og:url" content="https://monishamuk-07.github.io/">
+<meta property="og:image" content="https://monishamuk-07.github.io/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="./media/portrait.webp" media="(min-width:761px)">
+<noscript><style>html.loading body{opacity:1!important}</style></noscript>
+</head>
+<body>
+<header class="nav">
+  <a class="wordmark" href="#hero" data-go="hero">monisha<i></i></a>
+  <nav id="menu" aria-label="Sections">
+    <a href="#why" data-go="about">About</a><a href="#work" data-go="work">Work</a><a href="#projects" data-go="projects">Projects</a><a href="#skills" data-go="skills">Skills</a><a href="#journey" data-go="journey">Journey</a><a href="#contact" data-go="contact">Contact</a>
+  </nav>
+  <div class="nav-r"><a class="resume" data-link="resume" target="_blank" rel="noopener">Resume ↗</a><button class="burger" aria-expanded="false" aria-controls="menu">Menu</button></div>
+</header>
+
+<main>
+<section class="scene" id="hero"><div class="stage"><div class="sink">
+  <canvas class="ring" aria-hidden="true"></canvas>
+  <div class="hero-shade"></div>
+  <picture><source media="(max-width:760px)" srcset="./media/portrait-sm.webp"><img class="portrait" src="./media/portrait.webp" width="1500" height="2000" alt="Portrait of Monisha Mukherjee in a navy blazer, arms crossed" fetchpriority="high"></picture>
+  <div class="hero-foot"></div>
+  <div class="hero-l">
+    <p class="mono hi">Hi, I'm Monisha</p>
+    <h1><span class="mask"><span>Forward Deployed &amp;</span></span><span class="mask"><span><em>AI Engineer</em></span></span></h1>
+    <a class="pill" href="#work" data-go="work"><span>See my work</span><b>→</b></a>
+  </div>
+  <figure class="quote"><blockquote>I build <strong>LLM applications</strong> and fit them into the <strong>workflows a business already has</strong>.</blockquote><figcaption class="sign">Monisha Mukherjee</figcaption></figure>
+</div></div></section>
+
+<section class="scene" id="why"><div class="stage"><div class="sink">
+  <div class="door-bg"><div class="grid4"><i></i><i></i><i></i></div><span class="why-word">WHY</span></div>
+  <div class="door-panel"><div class="grid4"><i></i><i></i><i></i></div><span class="why-word">WHY</span></div>
+  <svg class="lines" aria-hidden="true"></svg>
+  <div class="counters"></div>
+  <div class="about"><div class="about-in">
+    <figure class="frame"><div><img src="./media/portrait.webp" alt="Monisha Mukherjee" loading="lazy"></div><figcaption class="mono">Monisha Mukherjee, AI Engineer</figcaption></figure>
+    <div class="about-r">
+      <p class="label">About me</p>
+      <h2>I build LLM applications and fit them into <em>the way a business already works.</em></h2>
+      <p class="body">I work end to end: prompt and agent design, backend APIs, third-party integrations, access control, testing and deployment. So far that has covered fintech, SaaS, customer support and steel manufacturing.</p>
+      <dl class="facts"></dl>
+    </div>
+  </div></div>
+  <div class="leaves"><div class="leaf l"></div><div class="leaf r" aria-hidden="true"></div></div>
+  <p class="mono hint">Scroll to open the door</p>
+</div></div></section>
+
+<section class="scene" id="work"><div class="stage"><div class="sink">
+  <div class="studio"><i class="glow"></i><i class="floor"></i></div>
+  <div class="head"><div><p class="label">Selected work</p><p class="mono dim">Now screening</p></div><p class="count"><b>01</b> / <span></span></p></div>
+  <div class="reel"></div>
+  <div class="film-info"></div>
+</div></div></section>
+
+<section class="scene" id="projects"><div class="stage"><div class="sink">
+  <div class="head"><p class="label">Core projects</p><p class="count"><b>01</b> / 03</p></div>
+  <div class="acts"></div>
+  <div class="tabs" role="group" aria-label="Core projects"></div>
+</div></div></section>
+
+<section class="scene" id="skills"><div class="stage"><div class="sink">
+  <canvas class="balls" aria-hidden="true"></canvas>
+  <div class="skills-t"><p class="label">Skills</p><h2>The stack, <em>in your hands</em></h2><div class="legend mono"></div><p class="mono push">Push them around, or pick one up</p></div>
+  <div class="sr skills-sr"></div>
+</div></div></section>
+
+<section class="scene" id="journey"><div class="stage"><div class="sink">
+  <div class="j-head"><p class="label">Journey</p><h2>Education <em>and experience</em></h2></div>
+  <div class="dial"><svg viewBox="-300 -300 600 600" aria-hidden="true"></svg><span class="dial-y">2021</span></div>
+  <div class="miles"></div>
+</div></div></section>
+
+<section class="scene" id="recognition"><div class="stage"><div class="sink">
+  <div class="r-head"><p class="label">Recognition</p><h2>The numbers, <em>and the paper</em></h2></div>
+  <div class="nums"><div class="num-stack"></div><div class="bar"><i></i></div><p class="mono dim"><b class="num-i">01</b> / 06 · Achievements</p></div>
+  <div class="register"><div class="reg-head mono"><span class="reg-t"></span><span class="reg-c"></span></div><ol></ol></div>
+</div></div></section>
+
+<section class="scene" id="contact"><div class="stage"><div class="sink">
+  <div class="c-mid">
+    <p class="label">Contact</p>
+    <h2>Have an idea?<br><em>Let's build it calmly.</em></h2>
+    <button class="pill mail"><span></span><b>⧉</b></button>
+    <p class="mono links"><a data-link="github" target="_blank" rel="noopener">GitHub ↗</a><a data-link="linkedin" target="_blank" rel="noopener">LinkedIn ↗</a><a data-link="resume" target="_blank" rel="noopener">Resume ↗</a></p>
+    <p class="sign">Monisha Mukherjee</p>
+  </div>
+  <footer class="mono"><span class="copy"></span><span class="time"></span><a href="#hero" data-go="hero">Back to top ↑</a></footer>
+</div></div></section>
+</main>
+
+<div class="toast mono" role="status" aria-live="polite"></div>
+<dialog class="lightbox" aria-label="Project video"><button class="mono close">Close</button><video controls playsinline loop></video><p></p></dialog>
+<script type="module" src="/src/main.js"></script>
+</body></html>
