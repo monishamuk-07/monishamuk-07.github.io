@@ -7,6 +7,8 @@ export function heroIntro() {
   if (STATIC) return
   gsap.timeline({ defaults: { ease: 'power4.out' } })
     .from('.hero-l .mask>span', { yPercent: 115, duration: 1.4, stagger: .14 }, .35)
+    .from('.pw', { y: 90, autoAlpha: 0, duration: 1.7 }, .1)
+    .from('.pw-rim', { opacity: 0, duration: 1.6 }, .9)
     .from('.hi', { autoAlpha: 0, y: 14, duration: 1 }, .45)
     .from(['.hero-l .pill', '.quote'], { autoAlpha: 0, y: 26, duration: 1.2, stagger: .15 }, 1.05)
 }

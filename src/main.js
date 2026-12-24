@@ -9,6 +9,8 @@ import Lenis from 'lenis'
 import { gsap, ScrollTrigger, $, $$, STATIC, VH, LEN } from './util.js'
 import { transitions } from './transitions.js'
 import { hero, heroIntro } from './hero.js'
+import { portrait } from './portrait.js'
+import { code } from './code.js'
 import { door, aboutOpen, panelFull } from './door.js'
 import { work } from './work.js'
 import { projects } from './projects.js'
@@ -32,7 +34,7 @@ function goTo(id, at = 0) {
   if (STATIC) return (id === 'why' ? $('.about') : s).scrollIntoView()
   lenis.scrollTo(s.offsetTop + at * VH(), { duration: 1.8, force: true, easing: t => t < .5 ? 8 * t ** 4 : 1 - (-2 * t + 2) ** 4 / 2 })
 }
-transitions(); hero(); door(); work(lenis); projects(goTo); skills(); journey(); recognition(); contact()
+transitions(); hero(); portrait(); door(); work(lenis); projects(goTo); skills(); journey(); recognition(); contact(); code()
 
 const burger = $('.burger'), menu = o => { html.classList.toggle('menu', o); burger.setAttribute('aria-expanded', o); burger.textContent = o ? 'Close' : 'Menu' }
 burger.onclick = () => menu(!html.classList.contains('menu'))

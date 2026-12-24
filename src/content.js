@@ -58,10 +58,11 @@ export const PROJECTS = [
   },
 ]
 
-// tone: 0 black, 1 blue, 2 white
+// tone: 0 black, 1 blue, 2 white, 3 pink
 export const SKILLS = [
   { family: 'AI and machine learning', tone: 0, items: ['RAG', 'LangChain', 'AI agents', 'CrewAI', 'Agent orchestration', 'Prompt engineering', 'Embeddings', 'Vector search', 'Conversational AI', 'TensorFlow', 'Keras', 'Scikit-learn', 'NLP', 'Text classification', 'YOLOv8', 'Model evaluation'] },
-  { family: 'Backend and integrations', tone: 1, items: ['Python', 'TypeScript', 'JavaScript', 'SQL', 'PL/pgSQL', 'Go', 'FastAPI', 'Django', 'Node.js', 'Express.js', 'Pydantic', 'Prisma', 'Celery', 'Microservices', 'REST APIs', 'Stripe', 'WhatsApp API', 'Microsoft Graph API', 'Google / Microsoft OAuth 2.0', 'n8n', 'Swagger / OpenAPI', 'Postman'] },
+  { family: 'Languages and backend', tone: 1, items: ['Python', 'TypeScript', 'JavaScript', 'SQL', 'PL/pgSQL', 'Go', 'FastAPI', 'Django', 'Node.js', 'Express.js', 'Pydantic', 'Prisma', 'Celery', 'Microservices'] },
+  { family: 'Integrations', tone: 3, items: ['REST APIs', 'Stripe', 'WhatsApp API', 'Microsoft Graph API', 'Google / Microsoft OAuth 2.0', 'n8n', 'Swagger / OpenAPI', 'Postman'] },
   { family: 'Data, security and delivery', tone: 2, items: ['JWT', 'API keys', 'RBAC', 'OTP authentication', 'Input validation', 'Audit logging', 'PostgreSQL', 'MySQL', 'MongoDB', 'ETL pipelines', 'Pandas', 'Query optimization', 'OCR', 'Document processing', 'Docker', 'Kubernetes', 'AWS', 'CI/CD', 'Linux', 'Git', 'Pytest', 'Unit and regression testing'] },
 ]
 

@@ -9,7 +9,7 @@ export function journey() {
     const y = DIAL.from + i / 4, yr = i % 4 === 0, a = ang(y), p = pt(a, R - 12), q = pt(a, R - (yr ? 34 : 22)), l = pt(a, R + 28)
     ticks += `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke-width="${yr ? 2 : 1}" opacity="${yr ? 1 : .5}"/>` + (yr ? `<text x="${l[0]}" y="${l[1]}">${y === DIAL.to ? 'Next' : y}</text>` : '')
   }
-  svg.innerHTML = `<path class="base" d="${arc}"/><path class="fill" pathLength="1" stroke-dasharray="1 2" d="${arc}"/>${ticks}<g class="hand"><line x1="0" y1="-148" x2="0" y2="${-R + 4}" stroke-width="4" stroke-linecap="round"/><circle cx="0" cy="${-R}" r="9" fill="#0a0b0f"/></g>`
+  svg.innerHTML = `<path class="base" d="${arc}"/><path class="fill" pathLength="1" stroke-dasharray="1 2" d="${arc}"/>${ticks}<g class="hand"><line x1="0" y1="-148" x2="0" y2="${-R + 4}" stroke-width="4" stroke-linecap="round"/><circle cx="0" cy="${-R}" r="11" fill="#ff3d9a" stroke="#0a0b0f" stroke-width="4"/></g>`
   $('.miles').innerHTML = M.map(m => `<article class="mile"><p class="mono">${m.period}</p><h3>${m.title}</h3><p class="place">${m.place}</p><p>${m.line}</p></article>`).join('')
   const fill = $('.fill', svg), hand = $('.hand', svg), yr = $('.dial-y'), miles = $$('.mile')
   const set = y => { const p = (y - DIAL.from) / (DIAL.to - DIAL.from); fill.style.strokeDashoffset = 1 - p; fill.style.opacity = p > .002 ? 1 : 0; hand.setAttribute('transform', `rotate(${ang(y)})`) }

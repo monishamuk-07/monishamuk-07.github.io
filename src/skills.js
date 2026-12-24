@@ -5,6 +5,7 @@ const TONES = [
   { a: '#4a5160', b: '#11141b', c: '#07080c', t: '#ffffff', e: null },
   { a: '#a3c4f1', b: '#84afe5', c: '#4f88d8', t: '#0a0b0f', e: null },
   { a: '#ffffff', b: '#ffffff', c: '#f4f4f2', t: '#0a0b0f', e: '#0a0b0f40' },
+  { a: '#ff8fc4', b: '#ff3d9a', c: '#e01f7d', t: '#0a0b0f', e: null },
 ]
 export function skills() {
   $('.legend').innerHTML = SKILLS.map(s => `<span><i class="t${s.tone}"></i>${s.family}</span>`).join('')
