@@ -76,7 +76,7 @@ export const MILESTONES = [
   { at: 2025.5, year: '2025', period: 'Jul – Dec 2025', title: 'AI/ML Intern', place: 'Orena Solutions, Remote', line: 'Engineered an enterprise RAG pipeline and delivered 2 production chatbots.' },
   { at: 2026.25, year: '2026', period: 'Apr – Aug 2026', title: 'AI Developer', place: 'Ecliptiko, Bhilai', line: 'Led development of an autonomous AI assistant, from prompts to deployment.' },
   { at: 2026.67, year: '2026', period: 'Sep 2026 – Present', title: 'AI/ML Engineer', place: 'Kairossys', line: 'Building production backend services for fintech and SaaS platforms.' },
-  { at: 2027, year: 'Next', period: "What's next", title: 'Forward deployed engineering', place: 'LLM agents, RAG and integrations', line: 'Building AI inside the workflows where people already work.' },
+  { at: 2027, year: 'Next', period: "What's next", title: 'Software development engineering', place: 'LLM agents, RAG and integrations', line: 'Building AI inside the workflows where people already work.' },
 ]
 
 export const NUMBERS = [
